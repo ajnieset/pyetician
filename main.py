@@ -17,7 +17,9 @@ class DatabaseConn:
 
     async def _get_user(self, client_id: int):
         if not self.user:
-            res = await self.conn.execute("SELECT * FROM users WHERE id = ?",(client_id, ))
+            res = await self.conn.execute(
+                "SELECT * FROM users WHERE id = ?", (client_id,)
+            )
             self.user = await res.fetchone()
         return self.user
 
@@ -28,7 +30,7 @@ class DatabaseConn:
     async def get_measurements(self, client_id: int):
         user = await self._get_user(client_id)
         return json.loads(user[2])
-    
+
     async def get_workout(self, client_id: int):
         user = await self._get_user(client_id)
         return user[3]
@@ -72,6 +74,7 @@ async def add_client_measurments(ctx: RunContext[PersonDeps]):
     measurements = await ctx.deps.db.get_measurements(client_id=ctx.deps.client_id)
     return f"The client is a {measurements['gender']} who's measurements are height: {measurements['height']}ft and weight: {measurements['weight']}lbs"
 
+
 @dietician.tool
 async def get_client_workout(ctx: RunContext[PersonDeps]):
     return await ctx.deps.db.get_workout(client_id=ctx.deps.client_id)
@@ -84,6 +87,7 @@ async def main(question: str):
     await conn.close()
 
     return result
+
 
 if __name__ == "__main__":
     question = input("Your dietician is here to help you today.\n-> ")
