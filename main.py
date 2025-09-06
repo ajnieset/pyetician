@@ -45,7 +45,7 @@ class DietaryOutput(BaseModel):
     calories: int = Field("The amount of calories in the meal")
 
     def __str__(self):
-        return f"{self.advice} \n {self.calories= }"
+        return f"{self.advice} \n{self.calories= }"
 
 
 dietician = Agent(
